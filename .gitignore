@@ -6,3 +6,6 @@ dist/
 logs/
 outputs/
 .vscode/
+sim2sim/.venv/
+sim2sim/assets/h1_2/meshes/
+sim2sim/checkpoints/*/model_*.pt
