@@ -3,6 +3,8 @@ from isaaclab_rl.rsl_rl import (
     RslRlMLPModelCfg,
     RslRlOnPolicyRunnerCfg,
     RslRlPpoAlgorithmCfg,
+    RslRlDistillationRunnerCfg,
+    RslRlDistillationAlgorithmCfg
 )
 
 
@@ -52,3 +54,42 @@ class HumanoidFlatPPORunnerCfg(HumanoidRoughPPORunnerCfg):
         self.critic.obs_normalization = True
         self.actor.hidden_dims = [512, 256, 128]
         self.critic.hidden_dims = [512, 256, 128]
+
+
+@configclass
+class HumanoidRoughTeacherPPORunnerCfg(HumanoidRoughPPORunnerCfg):
+    def __post_init__(self):
+        super().__post_init__()
+
+        self.num_steps_per_env = 24
+        self.max_iterations = 30000
+        self.save_interval = 200
+        self.experiment_name = "h1_2_rough_teacher"
+        self.obs_groups = {"actor": ["policy"], "critic": ["policy"]}
+
+
+@configclass
+class HumanoidRoughStudentDistillationRunnerCfg(RslRlDistillationRunnerCfg):
+        num_steps_per_env = 24
+        max_iterations = 30000
+        save_interval = 200
+        experiment_name = "h1_2_rough_student"
+        obs_groups = {"student": ["policy"], "teacher": ["critic"]}
+        student = RslRlMLPModelCfg(
+            hidden_dims=[512, 256, 128],
+            activation="elu",
+            obs_normalization=True,
+            distribution_cfg=RslRlMLPModelCfg.GaussianDistributionCfg(init_std=0.1),
+        )
+        teacher = RslRlMLPModelCfg(
+            hidden_dims=[512, 256, 128],
+            activation="elu",
+            obs_normalization=True,
+        )
+        algorithm = RslRlDistillationAlgorithmCfg(
+            num_learning_epochs=4,
+            learning_rate=1.0e-3,
+            gradient_length=1,
+            max_grad_norm=1.0,
+            loss_type="mse",
+        )

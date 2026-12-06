@@ -11,7 +11,7 @@ from h1_2_humanoid.assets.h1_2 import H1_2_HUMANOID_CFG
 
 
 @configclass
-class HumanoidRoughEnvCfg(LocomotionVelocityRoughEnvCfg):
+class HumanoidRoughBaseEnvCfg(LocomotionVelocityRoughEnvCfg):
     def __post_init__(self):
         # post init of parent
         super().__post_init__()
@@ -34,10 +34,6 @@ class HumanoidRoughEnvCfg(LocomotionVelocityRoughEnvCfg):
         self.rewards.joint_deviation_hip.weight = -0.05
         self.rewards.joint_deviation_knee.weight = -0.02
 
-        self.observations.policy.height_scan = None  #because we have proprioception only
-        self.observations.policy.history_length = 5
-
-
         
         #spawn straight        
         self.randomization.reset_base.params["velocity_range"] = {
@@ -51,6 +47,17 @@ class HumanoidRoughEnvCfg(LocomotionVelocityRoughEnvCfg):
 
         self.curriculum.push_force_levels.params["max_velocity"] = [1.5, 1.5]
         self.curriculum.command_vel.params["max_velocity"] = [-0.8, 1.5]
+
+@configclass
+class HumanoidRoughEnvCfg(HumanoidRoughBaseEnvCfg):
+        def __post_init__(self):
+            # post init of parent
+            super().__post_init__()
+        
+            self.observations.policy.height_scan = None  #because we have proprioception only
+            self.observations.policy.history_length = 5
+
+
 
 @configclass
 class HumanoidRoughEnvCfg_PLAY(HumanoidRoughEnvCfg):
