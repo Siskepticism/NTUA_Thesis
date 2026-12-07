@@ -65,6 +65,8 @@ class HumanoidRoughStudentEnvCfg(HumanoidRoughBaseEnvCfg):
             self.curriculum.push_force_levels = None
             self.curriculum.command_vel = None
 
+            self.randomization.push_robot.params["velocity_range"] = {"x": (-1.5, 1.5), "y": (-1.5, 1.5)} #found from training the teacher
+
             self.scene.terrain.max_init_terrain_level = None
             if self.scene.terrain.terrain_generator is not None:
                 self.scene.terrain.terrain_generator.curriculum = False

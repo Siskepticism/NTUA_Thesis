@@ -4,7 +4,8 @@ from isaaclab_rl.rsl_rl import (
     RslRlOnPolicyRunnerCfg,
     RslRlPpoAlgorithmCfg,
     RslRlDistillationRunnerCfg,
-    RslRlDistillationAlgorithmCfg
+    RslRlDistillationAlgorithmCfg,
+    RslRlRNNModelCfg
 )
 
 
@@ -75,11 +76,14 @@ class HumanoidRoughStudentDistillationRunnerCfg(RslRlDistillationRunnerCfg):
         save_interval = 200
         experiment_name = "h1_2_rough_student"
         obs_groups = {"student": ["policy"], "teacher": ["critic"]}
-        student = RslRlMLPModelCfg(
+        student = RslRlRNNModelCfg(
             hidden_dims=[512, 256, 128],
             activation="elu",
             obs_normalization=True,
-            distribution_cfg=RslRlMLPModelCfg.GaussianDistributionCfg(init_std=0.1),
+            rnn_type="lstm",
+            rnn_hidden_dim=256,
+            rnn_num_layers=1,
+            distribution_cfg=RslRlRNNModelCfg.GaussianDistributionCfg(init_std=0.1),
         )
         teacher = RslRlMLPModelCfg(
             hidden_dims=[512, 256, 128],
@@ -90,7 +94,7 @@ class HumanoidRoughStudentDistillationRunnerCfg(RslRlDistillationRunnerCfg):
         algorithm = RslRlDistillationAlgorithmCfg(
             num_learning_epochs=4,
             learning_rate=1.0e-3,
-            gradient_length=1,
+            gradient_length=15,
             max_grad_norm=1.0,
             loss_type="mse",
         )
