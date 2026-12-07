@@ -61,6 +61,14 @@ class HumanoidRoughStudentEnvCfg(HumanoidRoughBaseEnvCfg):
             self.observations.policy.enable_corruption = True # activates unoise
             self.observations.policy.height_scan = None  #because we have proprioception only
 
+            self.curriculum.terrain_levels = None
+            self.curriculum.push_force_levels = None
+            self.curriculum.command_vel = None
+
+            self.scene.terrain.max_init_terrain_level = None
+            if self.scene.terrain.terrain_generator is not None:
+                self.scene.terrain.terrain_generator.curriculum = False
+
 
 
 @configclass

@@ -5,11 +5,11 @@ from __future__ import annotations
 import torch
 from typing import TYPE_CHECKING, Literal
 
-from isaaclab.assets import Articulation
 from isaaclab.managers import SceneEntityCfg
 from isaaclab.envs.mdp.events import _randomize_prop_by_op
 
 if TYPE_CHECKING:
+    from isaaclab.assets import Articulation
     from isaaclab.envs import ManagerBasedEnv
 
 
